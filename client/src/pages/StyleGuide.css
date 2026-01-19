@@ -1,0 +1,72 @@
+.style-guide {
+    padding: 2rem;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg-base);
+}
+
+.guide-section {
+    margin-bottom: 3rem;
+}
+
+.guide-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.color-box {
+    padding: 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.bg-background {
+    background: var(--bg-base);
+}
+
+.bg-surface {
+    background: var(--bg-surface);
+}
+
+.bg-primary {
+    background: hsl(var(--primary));
+}
+
+.bg-muted {
+    background: hsl(var(--muted));
+}
+
+.text-white {
+    color: white;
+}
+
+.component-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.join-btn.warning {
+    background: hsl(var(--warning));
+    color: black;
+}
+
+.join-btn.error {
+    background: hsl(var(--danger));
+}
+
+.p-4 {
+    padding: 1rem;
+}

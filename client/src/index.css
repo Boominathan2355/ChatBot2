@@ -1,0 +1,170 @@
+@import "./styles/theme.css";
+@import "./styles/components.css";
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: var(--line-height, 1.5);
+  font-weight: 400;
+
+  /* Mandated Token Usage (F2.1) */
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Story 12.2: Smooth Scroll */
+  scroll-behavior: smooth;
+
+  /* Story 12.2: Caret Color Tuning */
+  caret-color: hsl(var(--primary));
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism Util (Controlled) */
+.glass,
+.glass-panel {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(min(var(--glass-blur), 12px));
+  -webkit-backdrop-filter: blur(min(var(--glass-blur), 12px));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+  /* GPU Safe */
+  transform: translateZ(0);
+  will-change: transform, backdrop-filter;
+
+  /* Noise Texture Overlay */
+  overflow: hidden;
+}
+
+.glass::before,
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--noise-texture);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Forbidden Glass Areas (Story F2.3) */
+.no-glass {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--bg-base) !important;
+  background-image: none !important;
+  border: none !important;
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(10px)) {
+
+  .glass,
+  .glass-panel {
+    background: hsl(var(--background));
+    opacity: 0.95;
+  }
+}
+
+/* Panel variant (Sidebars, Modals) */
+.glass-panel {
+  border-radius: var(--radius);
+}
+
+/* Eye-Reducer Util */
+.eye-reducer {
+  filter: contrast(0.9) brightness(0.95);
+}
+
+/* Clean Components Base */
+button {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+/* --- ACCESSIBILITY OVERRIDES (Story 12.6) --- */
+
+/* Reduced Motion: Disable smooth scroll and transitions */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Reduced Transparency: Solidify glass elements */
+@media (prefers-reduced-transparency: reduce) {
+
+  .glass,
+  .glass-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: hsl(var(--background)) !important;
+    opacity: 0.98;
+    border: 1px solid hsl(var(--border));
+  }
+
+  .glass::before,
+  .glass-panel::before {
+    display: none;
+    /* Remove noise */
+  }
+}
+
+/* High Contrast Mode Detection */
+@media (prefers-contrast: more) {
+  :root {
+    --foreground: 0 0% 0%;
+    /* Pure Black */
+    --background: 0 0% 100%;
+    /* Pure White */
+    /* Override other vars as needed (skipped for now as per "Not AMOLED Black" rule, but accessible) */
+  }
+}
+
+/* Performance: Low Refresh Rate / Low Power Mode */
+@media (update: slow) {
+
+  .glass,
+  .glass-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: hsl(var(--background)) !important;
+    border: 1px solid hsl(var(--border));
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  .glass::before,
+  .glass-panel::before {
+    display: none !important;
+  }
+}

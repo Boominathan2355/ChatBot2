@@ -1,0 +1,208 @@
+/* 
+  Story 12.5: Component Coverage 
+  Universal Component Styles based on Theme Variables
+*/
+
+/* --- FORMS --- */
+input,
+textarea,
+select {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid hsl(var(--input));
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: hsl(var(--muted-foreground));
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* --- BUTTONS --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+}
+
+.btn-primary:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+}
+
+.btn-secondary:hover {
+    filter: brightness(0.95);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: hsl(var(--foreground));
+}
+
+.btn-ghost:hover {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+}
+
+.btn-destructive {
+    background-color: hsl(var(--destructive));
+    color: hsl(var(--destructive-foreground));
+}
+
+.btn-destructive:hover {
+    filter: brightness(1.1);
+}
+
+/* --- TABLES --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    /* Forbidden Glass Area (F2.3) */
+    backdrop-filter: none;
+}
+
+th {
+    text-align: left;
+    padding: 0.75rem;
+    color: hsl(var(--muted-foreground));
+    border-bottom: 1px solid hsl(var(--border));
+    font-weight: 500;
+}
+
+td {
+    padding: 0.75rem;
+    border-bottom: 1px solid hsl(var(--border));
+}
+
+tr:hover td {
+    background-color: hsl(var(--muted) / 0.5);
+}
+
+/* --- CODE BLOCKS --- */
+pre,
+code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+code {
+    background-color: hsl(var(--muted));
+    padding: 0.2rem 0.4rem;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+    color: hsl(var(--foreground));
+}
+
+pre {
+    padding: 1rem;
+    background-color: hsl(var(--muted));
+    border-radius: var(--radius);
+    overflow-x: auto;
+    border: 1px solid hsl(var(--border));
+}
+
+pre code {
+    background-color: transparent;
+    padding: 0;
+    color: inherit;
+    /* Forbidden Glass Area (F2.3) */
+    backdrop-filter: none;
+}
+
+/* --- CARDS / PANELS --- */
+.card {
+    background-color: _var(--bg-surface);
+    /* Explicit solid background default */
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid hsl(var(--border));
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+/* --- BADGES --- */
+.badge {
+    display: inline-flex;
+    border-radius: 9999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.badge-outline {
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+    border-color: transparent;
+}
+
+
+/* --- CHAT BUBBLES --- */
+.chat-bubble {
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    max-width: 80%;
+    line-height: 1.5;
+    font-size: 0.9375rem;
+}
+
+.chat-bubble-user {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-bottom-right-radius: 0.25rem;
+    margin-left: auto;
+}
+
+.chat-bubble-bot {
+    background-color: hsl(var(--muted));
+    color: hsl(var(--foreground));
+    border-bottom-left-radius: 0.25rem;
+    margin-right: auto;
+}

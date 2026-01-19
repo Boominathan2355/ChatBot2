@@ -1,0 +1,64 @@
+.message-row {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.message-user {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: hsl(var(--muted));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.message-bubble {
+    max-width: 80%;
+    padding: 1rem;
+    border-radius: var(--radius);
+}
+
+.bubble-primary {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+}
+
+
+
+/* Markdown Styles within Message */
+.message-content {
+    font-size: 1rem;
+    line-height: var(--line-height, 1.6);
+}
+
+.message-content p {
+    margin-bottom: 0.75rem;
+}
+
+.message-content p:last-child {
+    margin-bottom: 0;
+}
+
+.message-content pre {
+    background: #1e1e1e;
+    /* Hardcoded dark for code blocks usually */
+    padding: 1rem;
+    border-radius: var(--radius);
+    overflow-x: auto;
+    margin: 0.5rem 0;
+}
+
+/* Eye-Reducer: Readability checks */
+[data-theme="soft-dark"] .message-content {
+    font-weight: 400;
+}

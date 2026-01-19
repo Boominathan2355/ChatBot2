@@ -1,0 +1,75 @@
+.tool-card {
+    padding: 1.25rem;
+    border: 1px solid var(--glass-border);
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tool-card:hover {
+    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.3);
+}
+
+.tool-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.tool-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: hsl(var(--muted));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+}
+
+.tool-icon-wrapper.github {
+    background: #24292e;
+    color: white;
+}
+
+.tool-icon-wrapper.web_search {
+    background: #4285f4;
+    color: white;
+}
+
+.tool-icon-wrapper.fs {
+    background: #fca5a5;
+    color: #7f1d1d;
+}
+
+.tool-body h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.tool-body p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.tool-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: hsl(var(--warning, 45 93% 47%));
+    background: hsl(var(--warning) / 0.1);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    width: fit-content;
+}
+
+.tool-card.disabled {
+    opacity: 0.7;
+    filter: grayscale(0.4);
+}

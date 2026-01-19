@@ -1,0 +1,41 @@
+.switch-root {
+    width: 42px;
+    height: 25px;
+    background-color: hsl(var(--input));
+    border-radius: 9999px;
+    position: relative;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.switch-root:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+.switch-root.checked {
+    background-color: hsl(var(--primary));
+}
+
+.switch-root:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.switch-thumb {
+    display: block;
+    width: 21px;
+    height: 21px;
+    background-color: white;
+    border-radius: 9999px;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+    transform: translateX(2px);
+}
+
+.switch-root.checked .switch-thumb {
+    transform: translateX(19px);
+}

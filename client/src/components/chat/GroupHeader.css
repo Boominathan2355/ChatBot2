@@ -1,0 +1,79 @@
+.group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(var(--bg-base), 0.6);
+    backdrop-filter: blur(12px);
+    z-index: 20;
+}
+
+.group-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.group-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.5));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.group-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.group-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.member-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.member-count:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.group-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.context-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    border-radius: 99px;
+    font-weight: 500;
+}
+
+.header-icon-btn {
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    transition: all 0.2s;
+}
+
+.header-icon-btn:hover {
+    background: hsl(var(--muted));
+    color: var(--text-primary);
+}

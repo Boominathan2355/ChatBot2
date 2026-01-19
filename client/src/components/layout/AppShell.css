@@ -1,0 +1,48 @@
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    margin-left: 400px;
+    /* Width of sidebar */
+    display: flex;
+    flex-direction: column;
+    min-height: 90vh;
+    position: relative;
+    transition: margin-left 0.3s ease;
+}
+
+.top-bar {
+    height: 41px;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid hsl(var(--border));
+}
+
+.content-area {
+    padding: 0;
+    /* Chat needs full width, specific pages can add padding */
+    flex: 1;
+    overflow-y: hidden;
+    /* Let chat viewport handle scroll */
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0;
+    }
+
+    .sidebar {
+        display: none;
+        /* Todo: Implement mobile drawer */
+    }
+}

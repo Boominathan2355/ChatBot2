@@ -1,0 +1,33 @@
+.theme-toggle {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: 99px;
+    /* Pill shape */
+    gap: 4px;
+}
+
+.theme-btn {
+    background: transparent;
+    color: hsl(var(--muted-foreground));
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.theme-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: hsl(var(--foreground));
+}
+
+.theme-btn.active {
+    background-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

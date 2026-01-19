@@ -1,0 +1,144 @@
+:root {
+    /* 
+       Eye-Safe Light Theme 
+       Goal: Reduce blue light, no pure white glare, warm/neutral tones
+    */
+    --base-hue: 220;
+    --base-sat: 20%;
+
+    /* Subtle noise texture for glass anti-banding */
+    --noise-texture: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+
+    /* Background: Warm Off-White (H 35 = Warm/Amber-ish tint) */
+    --background: 35 15% 97%;
+
+    /* Foreground: Soft Dark Gray (Not #000) */
+    --foreground: 220 15% 20%;
+
+    /* Primary: Standard Blue but slightly warmer if needed, keeping brand */
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Secondary: Warm light gray */
+    --secondary: 35 10% 94%;
+    --secondary-foreground: 220 15% 20%;
+
+    /* Muted: Subtle separation */
+    --muted: 35 10% 94%;
+    --muted-foreground: 215 10% 50%;
+
+    /* Accent: Interactive highlights */
+    --accent: 35 10% 92%;
+    --accent-foreground: 220 15% 20%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders */
+    --border: 220 10% 88%;
+    --input: 220 10% 88%;
+    --ring: 221 83% 53%;
+
+    /* Card / Surface */
+    --card: 0 0% 100%;
+    --card-foreground: 220 15% 20%;
+
+    --radius: 0.5rem;
+
+    /* --- MANDATORY TOKEN ALIASES (Epic F2) --- */
+    --bg-base: hsl(var(--background));
+    --bg-surface: hsl(var(--card));
+    --text-primary: hsl(var(--foreground));
+    --text-muted: hsl(var(--muted-foreground));
+    /* --accent already matches */
+    /* --glass-bg already matches */
+    /* --glass-border already matches */
+
+    /* Glass Effects - Warm tint */
+    --glass-bg: rgba(250, 248, 245, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-blur: 10px;
+}
+
+[data-theme="dark"] {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11.2%;
+
+    --secondary: 217 19% 27%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 19% 27%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217 19% 27%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 19% 27%;
+    --input: 217 19% 27%;
+    --ring: 224 76% 48%;
+
+    /* Card / Surface */
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    /* Glass Effects */
+    --glass-bg: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="soft-dark"] {
+    /* 
+       Eye-Reducer Theme 
+       Goal: Low contrast, no pure black/white, warm/blue-grey tones 
+    */
+
+    /* Background: Deep Blue-Gray (Not Black) */
+    --background: 222 15% 13%;
+
+    /* Foreground: Off-White (Not Pure White) */
+    --foreground: 215 15% 85%;
+
+    /* Primary: Desaturated, softer blue */
+    --primary: 217 40% 60%;
+    --primary-foreground: 222 15% 13%;
+
+    /* Secondary: Slightly lighter than background */
+    --secondary: 222 15% 18%;
+    --secondary-foreground: 215 15% 85%;
+
+    /* Muted: Low contrast for dividers/subtext */
+    --muted: 222 15% 20%;
+    --muted-foreground: 215 10% 65%;
+
+    /* Accent: Subtle highlight */
+    --accent: 222 15% 18%;
+    --accent-foreground: 215 15% 85%;
+
+    /* Destructive: Muted pastel red */
+    --destructive: 0 40% 55%;
+    --destructive-foreground: 215 15% 85%;
+
+    /* Border: Subtle separation */
+    --border: 222 15% 20%;
+    --input: 222 15% 20%;
+    /* Ring: Significantly desaturated for no-neon rule */
+    --ring: 217 40% 60%;
+
+    /* Card / Surface */
+    --card: 222 15% 18%;
+    --card-foreground: 215 15% 85%;
+
+    /* Glass Effects - Reduced blur opacity for softer look */
+    --glass-bg: rgba(30, 35, 45, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.08);
+
+    /* Story F2.2: Line height tuning */
+    --line-height: 1.6;
+}
