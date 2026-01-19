@@ -24,11 +24,6 @@ export default function AppShell() {
             <Sidebar />
 
             <main className="main-content">
-                <header className="top-bar glass">
-                    <div className="spacer"></div>
-                    <ThemeToggle />
-                </header>
-
                 <div className="content-area">
                     <Outlet />
                 </div>

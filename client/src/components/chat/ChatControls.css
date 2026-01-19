@@ -44,8 +44,9 @@
 
 .divider-vertical {
     width: 1px;
-    height: 24px;
+    height: 18px;
     background-color: var(--glass-border);
+    margin: 0 0.5rem;
 }
 
 .icon-active {
@@ -56,18 +57,45 @@
     color: var(--text-muted);
 }
 
-.mini-select {
-    background: transparent;
-    border: none;
-    color: var(--text-secondary);
+.model-select {
+    background: rgba(var(--bg-card), 0.5);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
     outline: none;
+    transition: all 0.2s ease;
+}
+
+.model-select:hover {
+    background: rgba(var(--bg-card), 0.8);
+    border-color: var(--glass-border-bright);
+}
+
+.mini-select {
+    background: rgba(var(--bg-card), 0.3);
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.mini-select:hover {
+    background: rgba(var(--bg-card), 0.5);
+    border-color: var(--glass-border-bright);
 }
 
 .mini-select:focus {
     color: var(--text-primary);
+    border-color: hsl(var(--primary));
 }
 
 @media (max-width: 768px) {

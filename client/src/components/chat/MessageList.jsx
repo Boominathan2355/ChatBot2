@@ -1,4 +1,5 @@
 import { Virtuoso } from 'react-virtuoso';
+import { useSelector } from 'react-redux';
 import MessageItem from './MessageItem';
 import { useEffect, useRef } from 'react';
 import ChatStarter from './ChatStarter';
@@ -34,6 +35,8 @@ export default function MessageList({ messages, isTyping }) {
             followOutput={true}
             components={{
                 Footer: () => {
+                    if (!typingUsers || !activeSessionId) return <div style={{ height: '2rem' }} />;
+
                     const roomTyping = typingUsers[activeSessionId] || {};
                     const otherTyping = Object.keys(roomTyping).filter(uid => uid !== 'curr'); // Assume 'curr' is current user
 

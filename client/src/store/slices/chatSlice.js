@@ -92,7 +92,13 @@ const loadState = () => {
 
 const savedState = loadState();
 
-const initialState = savedState ? { ...savedState, typing: false, status: 'idle', error: null } : {
+const initialState = savedState ? {
+    ...savedState,
+    typing: false,
+    status: 'idle',
+    error: null,
+    typingUsers: savedState.typingUsers || {}
+} : {
     messages: [], // Array of message objects (for active chat)
     messagesByChatId: {}, // Persistent history: { [chatId]: [messages] }
     activeSessionId: null, // Current conversation ID
@@ -100,6 +106,7 @@ const initialState = savedState ? { ...savedState, typing: false, status: 'idle'
     typing: false, // Is assistant generating?
     status: 'idle', // idle | loading | failed
     error: null,
+    typingUsers: {}, // { [chatId]: { [userId]: isTyping } }
 
     // History & Folders
     folders: [
@@ -114,7 +121,6 @@ const initialState = savedState ? { ...savedState, typing: false, status: 'idle'
         { id: 'c3', title: 'Quick Question', folderId: 'recent', date: '2023-10-05' },
     ],
     searchQuery: '',
-    typingUsers: {}, // { [chatId]: { [userId]: isTyping } }
 };
 
 const chatSlice = createSlice({

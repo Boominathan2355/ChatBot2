@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import ChatControls from './ChatControls';
 import GroupHeader from './GroupHeader';
 import MessageList from './MessageList';
